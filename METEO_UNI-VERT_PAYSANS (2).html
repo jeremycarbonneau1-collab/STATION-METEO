@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AgriMétéo">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>AgriMétéo — UNI-VERT</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="manifest" href='data:application/manifest+json,{"name":"AgriMétéo UNI-VERT","short_name":"AgriMétéo","start_url":".","display":"standalone","background_color":"%230B2A3A","theme_color":"%230B2A3A","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230B2A3A%22/%3E%3Ctext y=%2270%22 x=%2250%22 font-size=%2255%22 text-anchor=%22middle%22%3E🌦️%3C/text%3E%3C/svg%3E","sizes":"100x100","type":"image/svg+xml"}]}'>
+<style>
+  :root{
+    --sky:#0B2A3A; --sky2:#103a50; --panel:#13384a; --panel2:#0f2e3e;
+    --ink:#EAF2F6; --muted:#8FB0BF; --line:rgba(255,255,255,.09);
+    --rain:#2E9BD6; --leaf:#5FAE3C; --sun:#F2A93B; --frost:#7FD0E8;
+    --alert:#E8533F; --warn:#F2A93B; --ok:#5FAE3C;
+    --brand:#E85A1F;
+    --n:#F2A93B; --n1:#7FB0C4;
+    --r:16px; --rs:11px;
+    --mono:'SF Mono',ui-monospace,'Roboto Mono',Menlo,monospace;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:
+    radial-gradient(1200px 600px at 80% -10%, #16465e 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, #0d3346 0%, transparent 55%),
+    var(--sky);
+    color:var(--ink);font-family:var(--sans);
+    min-height:100vh;-webkit-font-smoothing:antialiased}
+  body{padding:0 0 90px;max-width:760px;margin:0 auto}
+  a{color:inherit}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(11,42,58,.95),rgba(11,42,58,.7));
+    border-bottom:1px solid var(--line);padding:14px 18px 12px}
+  .top{display:flex;align-items:center;gap:12px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:18px;display:flex;align-items:center;gap:8px}
+  .logo b{color:var(--brand)}
+  .vdot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,174,60,.15)}
+  .vdot.off{background:var(--muted);box-shadow:0 0 0 4px rgba(143,176,191,.12)}
+  .sync{margin-left:auto;font-size:11px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:6px}
+  .stationbar{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+  .stationbar::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;cursor:pointer;transition:.15s}
+  .chip .d{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .chip.active .d{background:#fff!important}
+
+  /* HERO */
+  .hero{padding:20px 18px 6px}
+  .hloc{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .hloc .badge{font-size:10px;padding:2px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);letter-spacing:.5px}
+  .hloc .badge.src{font-weight:700}
+  .htemp{display:flex;align-items:flex-start;gap:14px}
+  .big{font-size:78px;font-weight:200;line-height:.9;font-family:var(--mono);letter-spacing:-3px}
+  .big sup{font-size:30px;font-weight:300;vertical-align:top;color:var(--muted)}
+  .hcond{padding-top:8px}
+  .hicon{font-size:46px;line-height:1}
+  .hdesc{font-size:15px;color:var(--ink);margin-top:2px}
+  .hfeel{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .hstrip{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+  .hstrip div{font-size:12px;color:var(--muted)}
+  .hstrip b{display:block;font-size:16px;color:var(--ink);font-family:var(--mono);font-weight:600}
+
+  /* ALERTS */
+  .alerts{padding:4px 18px 0;display:grid;gap:8px}
+  .alert{display:flex;align-items:center;gap:12px;border-radius:var(--rs);padding:11px 14px;font-size:13px;
+    border:1px solid;animation:slidein .3s ease}
+  @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+  .alert.danger{background:rgba(232,83,63,.13);border-color:rgba(232,83,63,.4);color:#FFC9C0}
+  .alert.warn{background:rgba(242,169,59,.12);border-color:rgba(242,169,59,.35);color:#FAD9A0}
+  .alert .ai{font-size:20px}
+  .alert b{font-weight:700}
+  .alert small{display:block;opacity:.8;font-size:11px;margin-top:1px}
+
+  /* METRIC GRID */
+  .grid{padding:16px 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:var(--r);padding:14px}
+  .card .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+  .card .val{font-family:var(--mono);font-size:30px;font-weight:600;margin-top:6px;line-height:1}
+  .card .val u{font-size:14px;font-weight:400;color:var(--muted);text-decoration:none;margin-left:3px}
+  .card .sub{font-size:11px;color:var(--muted);margin-top:4px}
+  .spark{height:30px;width:100%;margin-top:8px}
+  .gauge{height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:10px;overflow:hidden}
+  .gauge i{display:block;height:100%;border-radius:3px}
+
+  .sec-h{padding:6px 18px 0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:8px}
+  .sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  /* reco du jour */
+  .reco{margin:8px 18px 0;background:linear-gradient(120deg,rgba(232,90,31,.16),rgba(232,90,31,.05));
+    border:1px solid rgba(232,90,31,.35);border-radius:var(--r);padding:14px 16px;display:flex;gap:13px;align-items:flex-start}
+  .reco .ri{font-size:24px;line-height:1}
+  .reco .rt{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .reco .rb{font-size:14px;margin-top:3px;line-height:1.4}
+  /* vue d'ensemble */
+  .ov-head{padding:18px 18px 6px}
+  .ov-t{font-size:20px;font-weight:800}
+  .ov-s{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+  .ovlist{padding:12px 18px;display:grid;gap:10px}
+  .ovc{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:var(--r);padding:14px;cursor:pointer;transition:.15s;border-left:4px solid var(--ok)}
+  .ovc:active{transform:scale(.99)}
+  .ovc.r-hi{border-left-color:var(--alert)}.ovc.r-md{border-left-color:var(--warn)}
+  .ovc .top{display:flex;align-items:center;gap:10px}
+  .ovc .nm{font-weight:700;font-size:15px}
+  .ovc .lo{font-size:11px;color:var(--muted)}
+  .ovc .tp{margin-left:auto;font-family:var(--mono);font-size:24px;font-weight:600}
+  .ovc .tp u{font-size:13px;color:var(--muted);text-decoration:none}
+  .ovc .mm{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .ovc .mm b{color:var(--ink);font-family:var(--mono);font-weight:600}
+  .ovc .rk{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .ovc .rkpill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+  /* carte */
+  #leafmap{height:62vh;margin:12px 18px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:#0d2533}
+  .leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:10px}
+  .leaflet-popup-tip{background:var(--panel)}
+  .leaflet-popup-content{margin:11px 13px;font-family:var(--sans)}
+  .pp-nm{font-weight:700;font-size:14px}.pp-cr{font-size:11px;color:var(--muted);margin:2px 0 6px}
+  .pp-t{font-family:var(--mono);font-size:22px;font-weight:600}
+  .pp-btn{display:inline-block;margin-top:8px;background:var(--brand);color:#fff;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .mapmk{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+  .maplegend{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--muted);padding:0 18px 6px}
+  .maplegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  /* prévisions détaillées (graphe) */
+  .fcwrap{margin:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 8px 8px}
+  .fcchart{width:100%;height:150px;display:block}
+  .fcdetail{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  .fcdetail::-webkit-scrollbar{display:none}
+  .fcdc{flex:0 0 auto;width:64px;text-align:center;padding:8px 2px;border-left:1px solid var(--line)}
+  .fcdc:first-child{border-left:0}
+  .fcdc .dd{font-size:11px;font-weight:700;color:var(--muted)}
+  .fcdc .ic{font-size:22px;margin:4px 0}
+  .fcdc .tx{font-family:var(--mono);font-size:13px;font-weight:600}
+  .fcdc .tn{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .fcdc .pp{font-size:10px;color:var(--rain);font-family:var(--mono);margin-top:3px}
+  .fcdc .wd{font-size:9px;color:var(--muted);margin-top:2px}
+  /* seuils */
+  .thr-row{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--rs);padding:11px 14px}
+  .thr-row .tl{flex:1;font-size:13px}.thr-row .tl small{display:block;color:var(--muted);font-size:11px}
+  .thr-row input{width:80px;text-align:center}
+  /* stade culture */
+  .stagebox{margin:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .stg-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+  .stg-now{font-size:17px;font-weight:700}
+  .stg-eta{margin-left:auto;font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .stg-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .stg-track{position:relative;height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin:22px 0 6px}
+  .stg-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));border-radius:3px}
+  .stg-dots{position:absolute;left:0;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%)}
+  .stg-dot{width:13px;height:13px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);position:relative}
+  .stg-dot.done{background:var(--leaf);border-color:var(--leaf)}
+  .stg-dot.cur{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 4px rgba(229,163,58,.2)}
+  .stg-lbl{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:8px}
+  .stg-lbl span{width:25%;text-align:center}
+  /* bilan hydrique */
+  .wbbox{margin:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:18px;align-items:center}
+  .wb-bal{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1}
+  .wb-bal u{font-size:14px;color:var(--muted);text-decoration:none}
+  .wb-meta{flex:1;font-size:12px;color:var(--muted)}
+  .wb-meta b{color:var(--ink);font-family:var(--mono)}
+  .wb-adv{font-size:13px;margin-top:6px;color:var(--ink)}
+  /* IRRIGATION */
+  .irig-hero{margin:12px 18px;background:linear-gradient(135deg,rgba(46,155,214,.18),rgba(46,155,214,.04));
+    border:1px solid rgba(46,155,214,.3);border-radius:var(--r);padding:18px;display:flex;gap:18px;align-items:center}
+  .irig-need{font-family:var(--mono);font-size:40px;font-weight:700;line-height:1;color:var(--rain)}
+  .irig-need u{font-size:15px;color:var(--muted);text-decoration:none}
+  .irig-meta{flex:1;font-size:12px;color:var(--muted)}
+  .irig-meta b{color:var(--ink);font-family:var(--mono)}
+  .irig-verdict{font-size:14px;font-weight:600;margin-top:6px;color:var(--ink)}
+  .irig-plan{margin:12px 18px;display:grid;gap:8px}
+  .ip-day{display:grid;grid-template-columns:54px 1fr 78px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--rs);padding:10px 13px;gap:10px}
+  .ip-day.water{border-left:4px solid var(--rain)}
+  .ip-day.skip{opacity:.6}
+  .ip-dd{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--muted)}
+  .ip-bar{height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden;position:relative}
+  .ip-bar i{display:block;height:100%;border-radius:4px}
+  .ip-bar .rain{background:var(--frost)}
+  .ip-val{text-align:right;font-family:var(--mono);font-size:13px;font-weight:600}
+  .ip-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px}
+  .ip-tag.w{background:rgba(46,155,214,.2);color:#9CD4F0}
+  .ip-tag.s{background:rgba(95,174,60,.18);color:#A6E07F}
+  /* CARNET */
+  .logbar{display:flex;gap:10px;padding:12px 18px 4px}
+  .logfilter{display:flex;gap:7px;overflow-x:auto;padding:8px 18px;scrollbar-width:none}
+  .logfilter::-webkit-scrollbar{display:none}
+  .lf{flex:0 0 auto;font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel2);
+    border:1px solid var(--line);color:var(--muted);cursor:pointer;font-weight:600;white-space:nowrap}
+  .lf.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .loglist{padding:8px 18px;display:grid;gap:9px}
+  .logc{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:12px 14px;border-left:4px solid var(--olive,#5A6E3A)}
+  .logc .lh{display:flex;align-items:center;gap:8px}
+  .logc .lt{font-weight:700;font-size:14px}
+  .logc .ld{margin-left:auto;font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .logc .lmeta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .logc .lmeta b{color:var(--ink)}
+  .logc .lact{display:flex;gap:8px;margin-top:9px}
+  .logc .lact button{font-size:11px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}
+  .ltype{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px}
+  .lc-trait{border-left-color:var(--terra,#B85042)}
+  .lc-recol{border-left-color:var(--safran,#E5A33A)}
+  .lc-sem{border-left-color:var(--leaf)}
+  .lc-irrig{border-left-color:var(--rain)}
+  .lc-obs{border-left-color:var(--muted)}
+  .dnd{font-size:11px;color:var(--alert);margin-top:5px;font-weight:600}
+
+  /* FORECAST */
+  .fc{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
+  .fc::-webkit-scrollbar{display:none}
+  .fcd{flex:0 0 auto;width:72px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);
+    padding:12px 8px;text-align:center}
+  .fcd .dd{font-size:11px;color:var(--muted);font-weight:600}
+  .fcd .ic{font-size:26px;margin:7px 0}
+  .fcd .tmax{font-family:var(--mono);font-weight:600;font-size:15px}
+  .fcd .tmin{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .fcd .pp{font-size:10px;color:var(--rain);margin-top:4px;font-family:var(--mono)}
+
+  /* DISEASE / AGRO */
+  .agro{padding:12px 18px;display:grid;gap:10px}
+  .arow{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:12px 14px;
+    display:flex;align-items:center;gap:12px}
+  .arow .ttl{font-size:14px;font-weight:600}
+  .arow .ds{font-size:11px;color:var(--muted);margin-top:2px}
+  .pill{margin-left:auto;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .pill.lo{background:rgba(95,174,60,.18);color:#A6E07F}
+  .pill.md{background:rgba(242,169,59,.18);color:#FAD9A0}
+  .pill.hi{background:rgba(232,83,63,.18);color:#FFB3A8}
+
+  /* FOOTER NAV */
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;
+    background:linear-gradient(180deg,rgba(11,42,58,.5),rgba(11,42,58,.98));backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40;
+    overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:1 0 auto;min-width:54px;background:none;border:0;color:var(--muted);font-size:9px;font-weight:600;
+    padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;letter-spacing:.3px}
+  nav button .ni{font-size:19px}
+  nav button.on{color:var(--brand)}
+
+  .view{display:none}.view.show{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* HISTORY */
+  .chartbox{margin:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin:6px 0 10px}
+  .legend i.lg{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .legend i.lg.dash{background:none!important;border-top:3px dashed var(--n1)}
+  .cmpline{margin-top:12px;font-size:12px;color:var(--muted);font-family:var(--mono);text-align:center}
+  .cmpline b{font-family:var(--sans)}
+  .up{color:#FFB3A8}.down{color:#A6E07F}.flat{color:var(--muted)}
+  .cmp{font-size:12px;margin-top:6px;font-family:var(--mono);display:flex;align-items:center;gap:6px}
+  .cmp .n1{color:var(--muted)}
+  .cmp .delta{font-weight:700;padding:1px 7px;border-radius:6px;font-size:11px}
+  /* tableau hebdo */
+  .wtable{margin:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .wt-row{display:grid;grid-template-columns:46px 1fr 1fr 64px;align-items:center;padding:9px 12px;font-size:13px;border-top:1px solid var(--line)}
+  .wt-row:first-child{border-top:0}
+  .wt-head{background:var(--panel2);font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .wt-row .wn{font-family:var(--mono);font-weight:700;color:var(--muted)}
+  .wt-row .vn{font-family:var(--mono);font-weight:600}
+  .wt-row .vn1{font-family:var(--mono);color:var(--muted)}
+  .wt-row .dlt{text-align:right;font-family:var(--mono);font-size:12px;font-weight:700}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);
+    color:var(--muted);cursor:pointer;font-weight:600}
+  .tab.on{background:var(--rain);color:#fff;border-color:var(--rain)}
+
+  /* STATIONS MGMT */
+  .slist{padding:14px 18px;display:grid;gap:10px}
+  .scard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center}
+  .scard .sigi{font-size:24px}
+  .scard .nm{font-weight:600;font-size:15px}
+  .scard .me{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+  .sig{margin-left:auto;text-align:right}
+  .sig .bars{display:flex;gap:2px;align-items:flex-end;height:18px;justify-content:flex-end}
+  .sig .bars i{width:3px;background:var(--ok);border-radius:1px}
+  .bat{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+  .addbtn{margin:0 18px;width:calc(100% - 36px);background:var(--panel);border:1px dashed var(--line);
+    color:var(--muted);border-radius:var(--r);padding:14px;font-size:14px;font-weight:600;cursor:pointer}
+  .addbtn:active{background:var(--panel2)}
+
+  .form{padding:14px 18px;display:grid;gap:12px}
+  .form label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px;font-weight:600}
+  .form input,.form select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:var(--rs);padding:12px;font-size:15px;font-family:var(--sans)}
+  .save{background:var(--brand);color:#fff;border:0;border-radius:var(--rs);padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+  .ghost{background:none;border:1px solid var(--line);color:var(--muted);border-radius:var(--rs);padding:12px;font-size:14px;cursor:pointer}
+  .hidden{display:none!important}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:14px}
+  .modal{position:fixed;inset:0;background:rgba(5,20,28,.7);backdrop-filter:blur(4px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:var(--sky2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:760px;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s}
+  @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:translateY(0);opacity:1}}
+  .sheet h3{margin:0 0 4px;font-size:18px}
+  .sheet p.s{margin:0 0 16px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">🌦️ Agri<b>Météo</b></div>
+    <div class="sync"><span class="vdot" id="vdot"></span><span id="syncTxt">temps réel</span></div>
+  </div>
+  <div class="stationbar" id="stationbar"></div>
+</header>
+
+<!-- VUE LIVE -->
+<section class="view show" id="v-live">
+  <div class="hero">
+    <div class="hloc"><span id="hName">—</span><span class="badge" id="hCrop">—</span><span class="badge src" id="hSrc">—</span></div>
+    <div class="htemp">
+      <div class="big"><span id="hT">--</span><sup>°C</sup></div>
+      <div class="hcond">
+        <div class="hicon" id="hIc">⛅</div>
+        <div class="hdesc" id="hD">—</div>
+        <div class="hfeel" id="hF">—</div>
+      </div>
+    </div>
+    <div class="hstrip">
+      <div>Humidité<b id="sH">--%</b></div>
+      <div>Vent<b id="sW">-- km/h</b></div>
+      <div>Pluie 24h<b id="sR">-- mm</b></div>
+      <div>Sol -10cm<b id="sS">--°C</b></div>
+    </div>
+  </div>
+
+  <div class="alerts" id="alerts"></div>
+
+  <div id="welcomeHint"></div>
+
+  <div class="reco" id="reco"></div>
+
+  <div class="grid" id="metricGrid"></div>
+
+  <div class="sec-h">Prévisions 7 jours</div>
+  <div class="fcwrap">
+    <canvas class="fcchart" id="fcChart"></canvas>
+    <div class="fcdetail" id="fcDetail"></div>
+  </div>
+
+  <div class="sec-h">Stade de la culture</div>
+  <div class="stagebox" id="stagebox"></div>
+
+  <div class="sec-h">Risques agronomiques</div>
+  <div class="agro" id="agro"></div>
+
+  <div class="sec-h">Bilan hydrique 7 jours</div>
+  <div class="wbbox" id="wbbox"></div>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE HISTORIQUE -->
+<section class="view" id="v-hist">
+  <div class="chartbox">
+    <div class="tabs" id="histTabs"></div>
+    <div class="legend">
+      <span><i class="lg" style="background:var(--n)"></i>N — cette année</span>
+      <span><i class="lg dash" style="background:var(--n1)"></i>N-1 — l'an dernier</span>
+    </div>
+    <canvas id="histChart" height="210"></canvas>
+    <div class="cmpline" id="cmpLine">—</div>
+  </div>
+
+  <div class="sec-h">Comparatif hebdomadaire · N vs N-1</div>
+  <div class="wtable" id="wtable"></div>
+
+  <div class="sec-h">Cumuls campagne · N vs N-1</div>
+  <div class="grid">
+    <div class="card"><div class="lab">🌧️ Pluie cumulée</div><div class="val" id="cumR">--<u>mm</u></div><div class="cmp" id="cumR_c"></div></div>
+    <div class="card"><div class="lab">🌡️ Degrés-jours</div><div class="val" id="cumDJ">--<u>°Cj</u></div><div class="cmp" id="cumDJ_c"></div></div>
+    <div class="card"><div class="lab">❄️ Heures de froid</div><div class="val" id="cumF">--<u>h</u></div><div class="cmp" id="cumF_c"></div></div>
+    <div class="card"><div class="lab">☀️ Cumul ETP</div><div class="val" id="cumETP">--<u>mm</u></div><div class="cmp" id="cumETP_c"></div></div>
+  </div>
+  <button class="addbtn" id="csvBtn" style="margin-top:14px">⬇ Exporter l'historique (CSV)</button>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE STATIONS -->
+<section class="view" id="v-stations">
+  <div class="slist" id="slist"></div>
+  <button class="addbtn" id="geoBtn" style="border-color:rgba(232,90,31,.5);color:var(--brand)">📍 Ma position — météo de ma parcelle</button>
+  <button class="addbtn" id="addStation">＋ Ajouter une station manuellement</button>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE D'ENSEMBLE -->
+<section class="view" id="v-grid">
+  <div class="ov-head">
+    <div class="ov-t">Toutes les parcelles</div>
+    <div class="ov-s" id="ovSub">—</div>
+  </div>
+  <div class="ovlist" id="ovlist"></div>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE CARTE -->
+<section class="view" id="v-map">
+  <div class="ov-head">
+    <div class="ov-t">Carte des parcelles</div>
+    <div class="ov-s">Couleur = niveau de risque agronomique le plus élevé</div>
+  </div>
+  <div id="leafmap"></div>
+  <div class="maplegend">
+    <span><i style="background:var(--ok)"></i>RAS</span>
+    <span><i style="background:var(--warn)"></i>Vigilance</span>
+    <span><i style="background:var(--alert)"></i>Alerte</span>
+  </div>
+</section>
+
+<!-- VUE RÉGLAGES -->
+<section class="view" id="v-settings">
+  <div class="ov-head"><div class="ov-t">Seuils d'alerte</div>
+    <div class="ov-s">Personnalise les déclencheurs — appliqués à toutes les stations</div></div>
+  <div class="form" id="thrForm"></div>
+  <div class="sec-h">Notifications</div>
+  <div class="form">
+    <button class="ghost" id="notifBtn">🔔 Activer les notifications navigateur</button>
+    <div style="font-size:11px;color:var(--muted);margin-top:-4px">Reçois une alerte quand un seuil est franchi sur une parcelle.</div>
+    <button class="save" id="thrSave">Enregistrer les seuils</button>
+    <button class="ghost" id="thrReset">Réinitialiser par défaut</button>
+  </div>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE IRRIGATION -->
+<section class="view" id="v-irrig">
+  <div class="ov-head"><div class="ov-t">Pilotage irrigation</div>
+    <div class="ov-s" id="irrigSub">—</div></div>
+  <div class="irig-hero" id="irigHero"></div>
+  <div class="sec-h">Planning 7 jours</div>
+  <div class="irig-plan" id="irigPlan"></div>
+  <div class="sec-h">Réglages parcelle</div>
+  <div class="form" id="irigForm"></div>
+  <div style="height:8px"></div>
+</section>
+
+<!-- VUE CARNET D'INTERVENTION -->
+<section class="view" id="v-log">
+  <div class="ov-head"><div class="ov-t">Carnet d'intervention</div>
+    <div class="ov-s" id="logSub">Traçabilité AB · Bio Équitable EN FRANCE</div></div>
+  <div class="logbar">
+    <button class="save" id="logAdd" style="flex:2">＋ Nouvelle intervention</button>
+    <button class="ghost" id="logExport" style="flex:1">⬇ CSV</button>
+  </div>
+  <div class="logfilter" id="logFilter"></div>
+  <div class="loglist" id="logList"></div>
+  <div style="height:8px"></div>
+</section>
+
+<nav>
+  <button class="on" data-v="live"><span class="ni">📡</span>Live</button>
+  <button data-v="grid"><span class="ni">📊</span>Parc</button>
+  <button data-v="irrig"><span class="ni">💧</span>Irrig.</button>
+  <button data-v="log"><span class="ni">📓</span>Carnet</button>
+  <button data-v="map"><span class="ni">🗺️</span>Carte</button>
+  <button data-v="hist"><span class="ni">📈</span>Histo</button>
+  <button data-v="stations"><span class="ni">📍</span>Stations</button>
+  <button data-v="settings"><span class="ni">⚙️</span>Seuils</button>
+</nav>
+
+<!-- SHEET AJOUT/EDIT -->
+<div class="modal hidden" id="modal">
+  <div class="sheet">
+    <h3 id="mTitle">Nouvelle station</h3>
+    <p class="s">Capteur virtuel rattaché à une parcelle producteur.</p>
+    <div class="form">
+      <div><label>Nom de la station</label><input id="fName" placeholder="ex. Costières — Parcelle Sud"></div>
+      <div><label>Culture suivie</label>
+        <select id="fCrop">
+          <option>Salade Camargue</option><option>Tomate ancienne</option><option>Melon charentais</option>
+          <option>Abricot</option><option>Courge / Butternut</option><option>Poireau</option>
+          <option>Carotte</option><option>Agrumes Corse</option><option>Autre</option>
+        </select></div>
+      <div><label>Localité</label><input id="fLoc" placeholder="ex. Saint-Gilles (30)"></div>
+      <div><label>Producteur</label><input id="fProd" placeholder="ex. EARL Chardon"></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label>Latitude (GPS)</label><input id="fLat" type="number" step="0.0001" placeholder="43.6770"></div>
+        <div style="flex:1"><label>Longitude</label><input id="fLon" type="number" step="0.0001" placeholder="4.4310"></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:-4px">Coordonnées requises pour la météo réelle (Open-Meteo).</div>
+      <div style="display:flex;gap:10px">
+        <button class="ghost" id="mCancel" style="flex:1">Annuler</button>
+        <button class="save" id="mSave" style="flex:2">Enregistrer</button>
+      </div>
+      <button class="ghost hidden" id="mDelete" style="color:var(--alert);border-color:rgba(232,83,63,.4)">Supprimer cette station</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHEET CARNET -->
+<div class="modal hidden" id="logModal">
+  <div class="sheet">
+    <h3 id="lgTitle">Nouvelle intervention</h3>
+    <p class="s">Enregistrement traçable — registre AB UNI-VERT.</p>
+    <div class="form">
+      <div><label>Type</label>
+        <select id="lgType">
+          <option value="trait">🧪 Traitement</option><option value="recol">🧺 Récolte</option>
+          <option value="sem">🌱 Semis / Plantation</option><option value="irrig">💧 Irrigation</option>
+          <option value="fertil">🌾 Fertilisation</option><option value="obs">🔍 Observation</option>
+        </select></div>
+      <div><label>Parcelle</label><select id="lgSid"></select></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:2"><label>Intitulé</label><input id="lgTitleI" placeholder="ex. Cuivre préventif mildiou"></div>
+        <div style="flex:1"><label>Date</label><input id="lgDate" type="date"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label>Produit / intrant</label><input id="lgProd" placeholder="ex. Bouillie bordelaise"></div>
+        <div style="flex:1"><label>Dose / quantité</label><input id="lgDose" placeholder="ex. 2 kg/ha"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:2"><label>Opérateur</label><input id="lgOp" placeholder="ex. Nordine ARFAOUI"></div>
+        <div style="flex:1"><label>DAR (jours)</label><input id="lgDnd" type="number" value="0"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)">
+        <input type="checkbox" id="lgAb" checked style="width:auto"> Intrant conforme cahier des charges AB</label>
+      <div><label>Note</label><input id="lgNote" placeholder="conditions, n° de lot, observations…"></div>
+      <div style="display:flex;gap:10px">
+        <button class="ghost" id="lgCancel" style="flex:1">Annuler</button>
+        <button class="save" id="lgSave" style="flex:2">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ DONNÉES & STATE ============ */
+const LS='agrimeteo_univert_paysans_v1';
+const CROP_BASE={'Salade Camargue':4,'Tomate ancienne':10,'Melon charentais':12,'Abricot':6,
+  'Courge / Butternut':8,'Poireau':2,'Carotte':5,'Agrumes Corse':12.5,'Autre':10};
+// GDD cumulés (base culture) jalonnant les stades, du semis/reprise à la récolte
+const CROP_STAGES={
+  'Salade Camargue':[['Reprise',0],['Rosette',180],['Pommaison',420],['Récolte',650]],
+  'Tomate ancienne':[['Plantation',0],['Floraison',350],['Nouaison',650],['Maturité',1100]],
+  'Melon charentais':[['Plantation',0],['Floraison',300],['Nouaison',550],['Récolte',900]],
+  'Abricot':[['Débourrement',0],['Floraison',120],['Grossissement',450],['Récolte',850]],
+  'Courge / Butternut':[['Plantation',0],['Floraison',400],['Grossissement',800],['Récolte',1300]],
+  'Poireau':[['Plantation',0],['Croissance',500],['Fût',1000],['Récolte',1500]],
+  'Carotte':[['Semis',0],['Levée',150],['Racine',600],['Récolte',1100]],
+  'Agrumes Corse':[['Floraison',0],['Nouaison',400],['Grossissement',900],['Maturité',1600]],
+  'Autre':[['Début',0],['Stade 2',400],['Stade 3',800],['Récolte',1200]]
+};
+const THR_DEFAULT={gel:2,gust:50,rain72:150,leafwet:40,soilDry:35,heat:32};
+const THR_META=[
+  ['gel','❄️ Gel nocturne','Min prévu en dessous de (°C)'],
+  ['gust','💨 Rafales','Rafales au-dessus de (km/h)'],
+  ['rain72','🌧️ Pluie 72h','Cumul proba sur 3j au-dessus de'],
+  ['leafwet','🍂 Humectation','Heures HR>85% au-dessus de'],
+  ['soilDry','🔥 Sol sec','Humidité sol en dessous de (%)'],
+  ['heat','🌡️ Coup de chaud','T° max au-dessus de (°C)']
+];
+function loadThr(){try{const t=JSON.parse(localStorage.getItem(LS+'_thr'));if(t)return{...THR_DEFAULT,...t};}catch(e){}return{...THR_DEFAULT};}
+let THR=loadThr();
+
+/* ===== IRRIGATION : coefficients culturaux Kc & réserve utile ===== */
+const CROP_IRR={
+  'Salade Camargue':{kc:0.9,trig:12,dose:15,sys:'Aspersion'},
+  'Tomate ancienne':{kc:1.05,trig:18,dose:25,sys:'Goutte-à-goutte'},
+  'Melon charentais':{kc:1.0,trig:20,dose:25,sys:'Goutte-à-goutte'},
+  'Abricot':{kc:0.9,trig:25,dose:30,sys:'Micro-aspersion'},
+  'Courge / Butternut':{kc:0.95,trig:22,dose:28,sys:'Aspersion'},
+  'Poireau':{kc:1.0,trig:15,dose:18,sys:'Aspersion'},
+  'Carotte':{kc:1.0,trig:14,dose:18,sys:'Aspersion'},
+  'Agrumes Corse':{kc:0.75,trig:30,dose:35,sys:'Goutte-à-goutte'},
+  'Autre':{kc:0.95,trig:18,dose:22,sys:'Aspersion'}
+};
+function irrCfg(s){const base=CROP_IRR[s.crop]||CROP_IRR['Autre'];return {...base,...(s.irr||{})};}
+
+/* ===== CARNET D'INTERVENTION ===== */
+const LOG_TYPES={
+  trait:['🧪','Traitement','lc-trait'],
+  recol:['🧺','Récolte','lc-recol'],
+  sem:['🌱','Semis / Plantation','lc-sem'],
+  irrig:['💧','Irrigation','lc-irrig'],
+  fertil:['🌾','Fertilisation','lc-sem'],
+  obs:['🔍','Observation','lc-obs']
+};
+function loadLog(){try{const l=JSON.parse(localStorage.getItem(LS+'_log'));if(Array.isArray(l))return l;}catch(e){}return seedLog();}
+function saveLog(){localStorage.setItem(LS+'_log',JSON.stringify(LOG));}
+function seedLog(){
+  const today=new Date();const dd=n=>{const x=new Date(today);x.setDate(x.getDate()-n);return x.toISOString().slice(0,10);};
+  return [
+    {id:'l1',sid:'s1',type:'trait',date:dd(2),title:'Cuivre préventif mildiou',product:'Bouillie bordelaise',dose:'2 kg/ha',op:'Nordine ARFAOUI',dnd:3,ab:true,note:'Fenêtre sèche, vent <15 km/h'},
+    {id:'l2',sid:'s1',type:'recol',date:dd(1),title:'Récolte salade',product:'',dose:'1 200 colis',op:'Équipe Chardon',dnd:0,ab:true,note:'Lot SG-0612'},
+    {id:'l3',sid:'s2',type:'sem',date:dd(8),title:'Plantation tomate ancienne',product:'Plants Cœur de Bœuf',dose:'2 200 plants',op:'GAEC Pellissier',dnd:0,ab:true,note:''},
+    {id:'l4',sid:'s4',type:'irrig',date:dd(1),title:'Irrigation aspersion',product:'',dose:'18 mm',op:'Auto',dnd:0,ab:true,note:'Déclenché sur déficit hydrique'}
+  ];
+}
+let LOG=loadLog();
+let logTypeFilter='all';
+
+const seed=[
+  {id:'s1',name:'Costières — Saint-Gilles',crop:'Salade Camargue',loc:'Saint-Gilles (30)',prod:'EARL Chardon',bat:87,sig:4,lat:43.677,lon:4.431},
+  {id:'s2',name:'Costières — Bellegarde',crop:'Tomate ancienne',loc:'Bellegarde (30)',prod:'GAEC Pellissier',bat:74,sig:4,lat:43.752,lon:4.518},
+  {id:'s3',name:'Costières — Caissargues',crop:'Melon charentais',loc:'Caissargues (30)',prod:'EARL Duplissy',bat:62,sig:3,lat:43.798,lon:4.380},
+  {id:'s4',name:'Crau — Saint-Martin',crop:'Salade Camargue',loc:'Saint-Martin-de-Crau (13)',prod:'GAEC Pellissier',bat:91,sig:4,lat:43.638,lon:4.819},
+  {id:'s5',name:'Vaucluse — Avignon',crop:'Tomate ancienne',loc:'Avignon (84)',prod:'EARL Chardon',bat:68,sig:3,lat:43.949,lon:4.806},
+];
+let DB=load();
+let active=DB.stations[0]?.id;
+
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(LS));if(d&&d.stations?.length)return d;}catch(e){}
+  return {stations:seed.map(s=>({...s,data:gen(s)}))};
+}
+function save(){localStorage.setItem(LS,JSON.stringify(DB));}
+
+/* ===== DONNÉES RÉELLES — Open-Meteo (client-side, sans clé) ===== */
+let LIVE_MODE=false; // passe à true dès qu'une station répond
+const WMO={0:['☀️','Ciel clair'],1:['🌤️','Peu nuageux'],2:['⛅','Nuageux'],3:['☁️','Couvert'],
+  45:['🌫️','Brouillard'],48:['🌫️','Brouillard givrant'],51:['🌦️','Bruine faible'],53:['🌦️','Bruine'],
+  55:['🌦️','Bruine forte'],61:['🌧️','Pluie faible'],63:['🌧️','Pluie'],65:['🌧️','Pluie forte'],
+  71:['🌨️','Neige faible'],73:['🌨️','Neige'],75:['❄️','Neige forte'],80:['🌦️','Averses'],
+  81:['🌧️','Averses'],82:['⛈️','Averses violentes'],95:['⛈️','Orage'],96:['⛈️','Orage grêle'],99:['⛈️','Orage violent']};
+function wmo(c){return WMO[c]||['⛅','Variable'];}
+const DEG=['N','NE','E','SE','S','SO','O','NO'];
+
+async function fetchStation(s){
+  if(!s.lat||!s.lon||!navigator.onLine)return false;
+  try{
+    const tz='Europe%2FParis';
+    // 1) Temps réel + prévisions 7j + sol (horaire)
+    const u1=`https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}`+
+      `&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,`+
+      `wind_speed_10m,wind_gusts_10m,wind_direction_10m,surface_pressure,dew_point_2m,weather_code,uv_index`+
+      `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code`+
+      `&hourly=soil_temperature_6cm,soil_moisture_3_to_9cm,relative_humidity_2m`+
+      `&past_days=1&forecast_days=7&timezone=${tz}`;
+    const r1=await fetch(u1);if(!r1.ok)throw 0;const j=await r1.json();
+    const c=j.current, dy=j.daily;
+    // sol : dernière valeur horaire dispo
+    const hi=j.hourly, hN=hi.time.length;
+    const lastSoilT=arrLast(hi.soil_temperature_6cm), lastSoilM=arrLast(hi.soil_moisture_3_to_9cm);
+    const wc=wmo(c.weather_code);
+    // pluie 24h glissantes via daily past_day[0]
+    const rain24=(dy.precipitation_sum&&dy.precipitation_sum[0]!=null)?+dy.precipitation_sum[0].toFixed(1):+(c.rain||c.precipitation||0).toFixed(1);
+    // humectation foliaire estimée : heures des dernières 24h avec HR>85%
+    let leafwet=0;for(let k=Math.max(0,hN-24);k<hN;k++){if(hi.relative_humidity_2m[k]>85)leafwet++;}
+    const fc=[];for(let i=0;i<7;i++){const code=dy.weather_code[i];
+      fc.push({tmax:Math.round(dy.temperature_2m_max[i]),tmin:Math.round(dy.temperature_2m_min[i]),
+        pp:dy.precipitation_probability_max[i]??0,ic:wmo(code)[0]});}
+
+    // 2) Archive hebdo N et N-1 (12 semaines)
+    const wk=await fetchWeekly(s);
+
+    const real={
+      t:+c.temperature_2m.toFixed(1),feel:+ (c.apparent_temperature??c.temperature_2m).toFixed(1),
+      hum:Math.round(c.relative_humidity_2m),
+      wind:Math.round(c.wind_speed_10m),gust:Math.round(c.wind_gusts_10m??c.wind_speed_10m*1.6),
+      windDir:DEG[Math.round((c.wind_direction_10m||0)/45)%8],
+      rain24,soilT:lastSoilT!=null?+lastSoilT.toFixed(1):+(c.temperature_2m-3).toFixed(1),
+      soilH:lastSoilM!=null?Math.round(lastSoilM*100):45,
+      pressure:Math.round(c.surface_pressure),uv:Math.round(c.uv_index??0),
+      dewpoint:+(c.dew_point_2m??c.temperature_2m-5).toFixed(1),leafwet,
+      ic:wc[0],desc:wc[1],fc,hist:s.data?.hist||[],
+      real:true,ts:Date.now()
+    };
+    if(wk){Object.assign(real,wk);}
+    else{ // garder l'hebdo simulé si archive indispo
+      ['wkN','wkN1','cumR','cumDJ','cumF','cumETP','cumR1','cumDJ1','cumF1','cumETP1'].forEach(k=>real[k]=s.data[k]);
+    }
+    s.data=real;LIVE_MODE=true;return true;
+  }catch(e){return false;}
+}
+function arrLast(a){if(!a)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null;}
+
+async function fetchWeekly(s){
+  try{
+    const base=CROP_BASE[s.crop]??10;
+    const today=new Date();
+    const end=new Date(today);end.setDate(end.getDate()-1);
+    const start=new Date(today);start.setDate(start.getDate()-7*12); // 12 semaines
+    const startN1=new Date(start);startN1.setFullYear(startN1.getFullYear()-1);
+    const endN1=new Date(end);endN1.setFullYear(endN1.getFullYear()-1);
+    const fmt=d=>d.toISOString().slice(0,10);
+    const arch=(a,b)=>`https://archive-api.open-meteo.com/v1/archive?latitude=${s.lat}&longitude=${s.lon}`+
+      `&start_date=${fmt(a)}&end_date=${fmt(b)}&daily=temperature_2m_mean,precipitation_sum,relative_humidity_2m_mean,temperature_2m_min&timezone=Europe%2FParis`;
+    const [rN,rN1]=await Promise.all([fetch(arch(start,end)),fetch(arch(startN1,endN1))]);
+    if(!rN.ok||!rN1.ok)return null;
+    const jN=await rN.json(),jN1=await rN1.json();
+    const wkN=weeklyAgg(jN.daily,base),wkN1=weeklyAgg(jN1.daily,base);
+    const sum=(a,k)=>a.reduce((x,w)=>x+w[k],0);
+    return {wkN,wkN1,
+      cumR:Math.round(sum(wkN,'r')),cumDJ:Math.round(sum(wkN,'dj')),cumF:Math.round(sum(wkN,'f')),cumETP:Math.round(sum(wkN,'r')*0.7+wkN.length*5),
+      cumR1:Math.round(sum(wkN1,'r')),cumDJ1:Math.round(sum(wkN1,'dj')),cumF1:Math.round(sum(wkN1,'f')),cumETP1:Math.round(sum(wkN1,'r')*0.7+wkN1.length*5)};
+  }catch(e){return null;}
+}
+function weeklyAgg(dy,base){
+  const out=[];const n=dy.time.length;
+  for(let i=0;i<n;i+=7){
+    const end=Math.min(i+7,n);let ts=0,rs=0,hs=0,dj=0,f=0,cnt=0;
+    for(let k=i;k<end;k++){const t=dy.temperature_2m_mean[k];if(t==null)continue;
+      ts+=t;rs+=dy.precipitation_sum[k]||0;hs+=dy.relative_humidity_2m_mean[k]||0;
+      dj+=Math.max(0,t-base);if((dy.temperature_2m_min[k]??t)<7)f+=6;cnt++;}
+    if(!cnt)continue;
+    out.push({wk:isoWeek(new Date(dy.time[i])),t:+(ts/cnt).toFixed(1),r:+rs.toFixed(1),
+      h:Math.round(hs/cnt),dj:Math.round(dj),f:Math.round(f)});
+  }
+  return out.slice(-12);
+}
+
+async function refreshLive(){
+  setSyncState('maj…');
+  const results=await Promise.all(DB.stations.map(fetchStation));
+  const ok=results.filter(Boolean).length;
+  if(ok){save();renderAll();const v=document.querySelector('nav button.on')?.dataset.v;
+    if(v==='grid')renderOverview();if(v==='hist')renderHist();if(v==='map')renderMap();}
+  checkAlertsNotify();
+  setSyncState(ok?`temps réel · ${new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'})}`
+    :(navigator.onLine?'données simulées':'hors-ligne'));
+}
+function setSyncState(txt){
+  const on=navigator.onLine;
+  document.getElementById('vdot').className='vdot'+(on&&LIVE_MODE?'':' off');
+  document.getElementById('syncTxt').textContent=txt;
+}
+
+/* génération déterministe de données réalistes par station */
+function gen(s){
+  let r=hash(s.id);const rnd=()=>{r=(r*9301+49297)%233280;return r/233280;};
+  const baseT=14+rnd()*6, hum=58+rnd()*25;
+  // 7j prévisions
+  const fc=[];for(let i=0;i<7;i++){const tmax=baseT+4+rnd()*8-i*0.2,tmin=baseT-3+rnd()*4;
+    const pp=Math.max(0,Math.round((rnd()-0.55)*100));
+    fc.push({tmax:Math.round(tmax),tmin:Math.round(tmin),pp,ic:pp>60?'🌧️':pp>25?'🌦️':rnd()>.5?'☀️':'⛅'});}
+  // 30j historique température + pluie (quotidien)
+  const hist=[];
+  for(let i=0;i<30;i++){const t=baseT+Math.sin(i/3)*4+rnd()*4-2;const rr=Math.max(0,(rnd()-0.7)*22);
+    hist.push({t:+t.toFixed(1),r:+rr.toFixed(1),h:hum+rnd()*15-7});}
+
+  // ===== Historique hebdomadaire N et N-1 (12 dernières semaines) =====
+  const nowWk=isoWeek(new Date());
+  const buildYear=(shift)=>{
+    let rr2=hash(s.id+'_'+shift);const r2=()=>{rr2=(rr2*9301+49297)%233280;return rr2/233280;};
+    const weeks=[];let cR=0,cDJ=0,cF=0,cETP=0;
+    for(let w=11;w>=0;w--){
+      const wb=baseT+Math.sin((nowWk-w)/8)*5;
+      let tsum=0,rsum=0,fsum=0,djsum=0;
+      for(let d=0;d<7;d++){const t=wb+r2()*5-2.5;const rr=Math.max(0,(r2()-0.68)*26);
+        tsum+=t;rsum+=rr;if(t<7)fsum+=r2()*6;djsum+=Math.max(0,t-CROP_BASE[s.crop]);}
+      const tavg=+(tsum/7).toFixed(1),rtot=+rsum.toFixed(1);
+      cR+=rtot;cDJ+=djsum;cF+=fsum;cETP+=rtot*0.7+5;
+      const wknum=((nowWk-w-1+52)%52)+1;
+      weeks.push({wk:wknum, t:tavg, r:rtot, h:Math.round(hum+r2()*14-7), dj:Math.round(djsum), f:Math.round(fsum)});
+    }
+    return {weeks, cumR:Math.round(cR), cumDJ:Math.round(cDJ), cumF:Math.round(cF), cumETP:Math.round(cETP)};
+  };
+  const yN=buildYear(0), yN1=buildYear(1);
+
+  return{
+    t:+baseT.toFixed(1),feel:+(baseT-rnd()*2).toFixed(1),hum:Math.round(hum),
+    wind:Math.round(5+rnd()*28),gust:Math.round(20+rnd()*40),windDir:['N','NE','E','SE','S','SO','O','NO'][Math.floor(rnd()*8)],
+    rain24:+(rnd()*14).toFixed(1),soilT:+(baseT-3+rnd()*2).toFixed(1),soilH:Math.round(30+rnd()*45),
+    pressure:Math.round(1008+rnd()*20),uv:Math.round(rnd()*9),dewpoint:+(baseT-5-rnd()*3).toFixed(1),
+    leafwet:Math.round(rnd()*60),
+    ic:fc[0].ic,desc:fc[0].pp>60?'Pluie':fc[0].pp>25?'Averses':fc[0].ic==='☀️'?'Ensoleillé':'Nuageux',
+    fc,hist,
+    wkN:yN.weeks, wkN1:yN1.weeks,
+    cumR:yN.cumR, cumDJ:yN.cumDJ, cumF:yN.cumF, cumETP:yN.cumETP,
+    cumR1:yN1.cumR, cumDJ1:yN1.cumDJ, cumF1:yN1.cumF, cumETP1:yN1.cumETP
+  };
+}
+function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));
+  const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7);}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%100000+1;}
+function cur(){return DB.stations.find(x=>x.id===active);}
+
+/* ============ RENDU ============ */
+function renderChips(){
+  const c=cur();
+  document.getElementById('stationbar').innerHTML=DB.stations.map(s=>{
+    const lv=riskLevel(s);const col=lv===2?'var(--alert)':lv===1?'var(--warn)':'var(--ok)';
+    return `<div class="chip ${s.id===active?'active':''}" onclick="setActive('${s.id}')">
+      <span class="d" style="background:${col}"></span>${s.name.split('—')[0].trim()}</div>`;}).join('');
+}
+window.setActive=id=>{active=id;renderAll();};
+
+function renderLive(){
+  const s=cur();if(!s)return;const d=s.data;
+  document.getElementById('hName').textContent=s.name;
+  document.getElementById('hCrop').textContent=s.crop.toUpperCase();
+  const src=document.getElementById('hSrc');
+  if(d.real){src.textContent='● RÉEL';src.style.color='#A6E07F';src.style.borderColor='rgba(95,174,60,.4)';}
+  else{src.textContent='○ SIMULÉ';src.style.color='var(--muted)';src.style.borderColor='var(--line)';}
+  document.getElementById('hT').textContent=d.t;
+  document.getElementById('hIc').textContent=d.ic;
+  document.getElementById('hD').textContent=d.desc;
+  document.getElementById('hF').textContent='ressenti '+d.feel+'°C · '+s.loc;
+  document.getElementById('sH').textContent=d.hum+'%';
+  document.getElementById('sW').textContent=d.wind+' km/h '+d.windDir;
+  document.getElementById('sR').textContent=d.rain24+' mm';
+  document.getElementById('sS').textContent=d.soilT+'°C';
+
+  // ALERTES (basées sur les seuils personnalisés)
+  const al=alertsFor(s,d);
+  document.getElementById('alerts').innerHTML=al.map(a=>
+    `<div class="alert ${a[0]}"><span class="ai">${a[1]}</span><div><b>${a[2]}</b><small>${a[3]}</small></div></div>`).join('');
+
+  // METRIQUES
+  const sp=()=>spark(d.hist.map(h=>h.t));
+  document.getElementById('metricGrid').innerHTML=`
+    ${mc('🌡️','Température air',d.t,'°C',sp(),null)}
+    ${mc('💧','Humidité air',d.hum,'%',null,[d.hum,'var(--rain)'])}
+    ${mc('💨','Vent',d.wind,'km/h',null,null,`raf. ${d.gust} · ${d.windDir}`)}
+    ${mc('🌧️','Pluie 24h',d.rain24,'mm',null,null,`point de rosée ${d.dewpoint}°C`)}
+    ${mc('🌱','Temp. sol -10cm',d.soilT,'°C',null,null,`humidité sol ${d.soilH}%`)}
+    ${mc('🔆','Indice UV',d.uv,'',null,[d.uv*11,d.uv>6?'var(--alert)':'var(--sun)'],`pression ${d.pressure} hPa`)}`;
+
+  // PREVISIONS détaillées (graphe + bandeau)
+  renderForecast(d);
+
+  // STADE CULTURE
+  renderStage(s,d);
+
+  // RISQUES AGRO
+  const risks=computeRisks(s,d);
+  document.getElementById('agro').innerHTML=risks.map(r=>
+    `<div class="arow"><div><div class="ttl">${r.ic} ${r.name}</div><div class="ds">${r.note}</div></div>
+     <span class="pill ${r.lvl}">${r.txt}</span></div>`).join('');
+
+  // BILAN HYDRIQUE
+  const wb=waterBalance(s,d);
+  document.getElementById('wbbox').innerHTML=
+    `<div class="wb-bal ${wb.bal<0?'':'down'}" style="color:${wb.bal<-15?'var(--alert)':wb.bal<0?'var(--warn)':'var(--ok)'}">${wb.bal>0?'+':''}${wb.bal}<u>mm</u></div>`+
+    `<div class="wb-meta">Pluie estimée <b>${wb.rain7} mm</b> · ETP estimée <b>${wb.etp7} mm</b><div class="wb-adv">${wb.advice}</div></div>`;
+
+  // RECO DU JOUR + DAR en cours
+  const rc=dailyReco(s,d,risks);
+  const dar=activeDAR(s.id);
+  const darHtml=dar?`<div style="margin-top:8px;font-size:12px;color:#FFB3A8;font-weight:600">⏳ DAR en cours : ${dar.title} — récolte autorisée le ${addDays(dar.date,dar.dnd)}</div>`:'';
+  document.getElementById('reco').innerHTML=
+    `<div class="ri">${rc.ic}</div><div style="flex:1"><div class="rt">Conseil du jour · ${s.crop}</div>`+
+    `<div class="rb">${rc.txt}</div>${darHtml}`+
+    `<div style="margin-top:10px"><span class="ip-tag w" style="cursor:pointer;font-size:11px;padding:5px 11px" onclick="openLog(null,{sid:'${s.id}'})">＋ Journaliser une intervention</span></div></div>`;
+}
+function activeDAR(sid){const today=new Date().toISOString().slice(0,10);
+  return LOG.filter(l=>l.sid===sid&&l.type==='trait'&&l.dnd>0)
+    .map(l=>{const e=new Date(l.date);e.setDate(e.getDate()+l.dnd);return {...l,end:e.toISOString().slice(0,10)};})
+    .filter(l=>l.end>=today).sort((a,b)=>b.end.localeCompare(a.end))[0]||null;}
+function dailyReco(s,d,risks){
+  const hi=risks.find(r=>r.lvl==='hi');
+  if(hi){
+    const map={'Mildiou':['🍄','Pression mildiou élevée : positionner un traitement préventif (cuivre en bio) avant la prochaine humectation, et aérer les couverts.'],
+      'Gel nocturne':['❄️',`Gel attendu (${d.fc[0].tmin}°C) : bâcher ou déclencher l'aspersion antigel en fin de nuit sur ${s.crop.toLowerCase()}.`],
+      'Stress hydrique':['💧',`Sol sec (${d.soilH}%) et ETP soutenue : programmer une irrigation, de préférence tôt le matin pour limiter les pertes.`],
+      'Oïdium':['⚪','Conditions chaudes et sèches favorables à l\'oïdium : surveiller le feuillage et intervenir au premier symptôme.']};
+    const m=map[hi.name]||['⚠️',`${hi.name} en niveau élevé — intervention recommandée.`];
+    return {ic:m[0],txt:m[1]};
+  }
+  // pas de risque majeur : conseil opportunité
+  const rain3=d.fc.slice(0,3).reduce((a,f)=>a+f.pp,0);
+  if(rain3<60&&d.wind<25&&d.fc[0].tmin>4)
+    return {ic:'✅',txt:`Fenêtre favorable sur 72h : temps sec, vent modéré (${d.wind} km/h) — créneau idéal pour récolte, traitement ou travail du sol.`};
+  if(d.fc[0].pp>60)
+    return {ic:'🌧️',txt:'Pluie significative attendue aujourd\'hui : reporter les interventions phyto et privilégier les chantiers couverts.'};
+  return {ic:'🌿',txt:`Conditions sans risque marqué. T° ${d.t}°C, humidité ${d.hum}% — suivi de routine, rien à signaler.`};
+}
+/* ===== ALERTES selon seuils ===== */
+function alertsFor(s,d){
+  const al=[];const f0=d.fc[0]||{};
+  if(f0.tmin!=null&&f0.tmin<THR.gel)al.push([f0.tmin<0?'danger':'warn','❄️','Risque de gel',`Min prévu ${f0.tmin}°C (seuil ${THR.gel}°C) — protéger ${s.crop.toLowerCase()}`]);
+  if(d.gust>THR.gust)al.push(['warn','💨','Rafales fortes',`Jusqu'à ${d.gust} km/h (seuil ${THR.gust}) — reporter traitements & bâchage`]);
+  const rain3=d.fc.slice(0,3).reduce((a,f)=>a+(f.pp||0),0);
+  if(rain3>THR.rain72)al.push(['warn','🌧️','Pluies soutenues 72h','Fenêtre de récolte / intervention réduite']);
+  if(d.leafwet>THR.leafwet&&d.hum>80)al.push(['warn','🍂','Humectation élevée',`${d.leafwet}h HR>85% — risque mildiou/botrytis`]);
+  if(d.soilH<THR.soilDry)al.push(['warn','🔥','Sol sec',`Humidité sol ${d.soilH}% (seuil ${THR.soilDry}%) — irrigation à prévoir`]);
+  if(f0.tmax!=null&&f0.tmax>THR.heat)al.push(['warn','🌡️','Coup de chaud',`Max ${f0.tmax}°C (seuil ${THR.heat}°C) — stress thermique possible`]);
+  return al;
+}
+/* ===== PRÉVISIONS détaillées ===== */
+function renderForecast(d){
+  const wk=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];const t0=new Date().getDay();
+  const fc=d.fc||[];
+  document.getElementById('fcDetail').innerHTML=fc.map((f,i)=>
+    `<div class="fcdc"><div class="dd">${i===0?"Auj":wk[(t0+i)%7]}</div><div class="ic">${f.ic}</div>
+     <div class="tx">${f.tmax}°</div><div class="tn">${f.tmin}°</div>
+     <div class="pp">💧${f.pp}%</div></div>`).join('');
+  // graphe temp max/min + barres pluie
+  const cv=document.getElementById('fcChart');if(!cv)return;
+  const dpr=devicePixelRatio||1,W=cv.clientWidth||600,H=150;cv.width=W*dpr;cv.height=H*dpr;
+  const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+  const pad=14,n=fc.length;if(!n)return;
+  const tmax=fc.map(f=>f.tmax),tmin=fc.map(f=>f.tmin);
+  const mn=Math.min(...tmin)-2,mx=Math.max(...tmax)+2,rg=mx-mn||1;
+  const px=i=>pad+ i*((W-pad*2)/(n-1));
+  const py=v=>H-24-((v-mn)/rg)*(H-44);
+  // barres proba pluie
+  fc.forEach((f,i)=>{const bw=(W-pad*2)/n*0.5;const h=(f.pp/100)*(H-44);
+    x.fillStyle='rgba(46,155,214,.25)';x.fillRect(px(i)-bw/2,H-24-h,bw,h);});
+  // courbe tmax
+  const line=(arr,col,fill)=>{x.beginPath();arr.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+    x.strokeStyle=col;x.lineWidth=2.4;x.stroke();
+    arr.forEach((v,i)=>{x.beginPath();x.arc(px(i),py(v),2.6,0,7);x.fillStyle=col;x.fill();
+      x.fillStyle=col;x.font='bold 10px monospace';x.textAlign='center';x.fillText(v+'°',px(i),py(v)-7);});};
+  line(tmax,getCss('--sun'));line(tmin,getCss('--frost'));
+}
+/* ===== STADE CULTURE ===== */
+function renderStage(s,d){
+  const st=cropStage(s,d);
+  const dots=st.stages.map((stg,i)=>{
+    const cls=i<st.idx?'done':i===st.idx?'cur':'';
+    return `<div class="stg-dot ${cls}"></div>`;}).join('');
+  const lbls=st.stages.map(stg=>`<span>${stg[0]}</span>`).join('');
+  const overallPct=Math.round(st.idx/(st.stages.length-1)*100 + (st.pct/100)*(100/(st.stages.length-1)));
+  document.getElementById('stagebox').innerHTML=
+    `<div class="stg-head"><div class="stg-now">🌱 ${st.cur}</div>`+
+    `<div class="stg-eta">${st.next?`→ ${st.next} : ${st.eta}`:'cycle terminé'}</div></div>`+
+    `<div class="stg-sub">${st.gdd} °C·j cumulés${st.next?` · reste ${st.toNext} °C·j avant ${st.next}`:''}</div>`+
+    `<div class="stg-track"><div class="stg-fill" style="width:${overallPct}%"></div>`+
+    `<div class="stg-dots">${dots}</div></div>`+
+    `<div class="stg-lbl">${lbls}</div>`;
+}
+function mc(ic,lab,val,unit,sparkSvg,gauge,sub){
+  let inner=`<div class="lab">${ic} ${lab}</div><div class="val">${val}<u>${unit}</u></div>`;
+  if(sub)inner+=`<div class="sub">${sub}</div>`;
+  if(sparkSvg)inner+=sparkSvg;
+  if(gauge)inner+=`<div class="gauge"><i style="width:${Math.min(100,gauge[0])}%;background:${gauge[1]}"></i></div>`;
+  return `<div class="card">${inner}</div>`;
+}
+function spark(arr){
+  const w=200,h=30,mn=Math.min(...arr),mx=Math.max(...arr),rg=mx-mn||1;
+  const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-((v-mn)/rg)*h).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polyline points="${pts}" fill="none" stroke="var(--frost)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+}
+function computeRisks(s,d){
+  const r=[];const f0=d.fc[0]||{tmin:10,tmax:20,pp:0};
+  // --- Mildiou (logique type Mills : humectation × température) ---
+  let mlv='lo';
+  if(d.t>=10&&d.t<=25){const need=d.t>=16&&d.t<=22?9:13; // heures d'humectation requises
+    if(d.leafwet>=need+6)mlv='hi';else if(d.leafwet>=need)mlv='md';}
+  r.push({ic:'🍄',name:'Mildiou',lvl:mlv,note:`Humectation ${d.leafwet}h · T° ${d.t}°C · HR ${d.hum}%`,
+    txt:mlv==='hi'?'Élevé':mlv==='md'?'Modéré':'Faible'});
+  // --- Oïdium (chaud, HR modérée, amplitude jour/nuit) ---
+  const amp=f0.tmax-f0.tmin;
+  let olv='lo';
+  if(d.t>=18&&d.hum>=40&&d.hum<=80){if(d.t>=22&&amp>10)olv='hi';else olv='md';}
+  r.push({ic:'⚪',name:'Oïdium',lvl:olv,note:`T° ${d.t}°C · HR ${d.hum}% · amplitude ${amp.toFixed(0)}°C`,
+    txt:olv==='hi'?'Élevé':olv==='md'?'Modéré':'Faible'});
+  // --- Botrytis (frais + très humide + humectation longue) ---
+  let blv='lo';
+  if(d.hum>=85&&d.t>=12&&d.t<=22){blv=d.leafwet>=10?'hi':'md';}
+  r.push({ic:'🟤',name:'Botrytis',lvl:blv,note:`HR ${d.hum}% · humectation ${d.leafwet}h · T° ${d.t}°C`,
+    txt:blv==='hi'?'Élevé':blv==='md'?'Modéré':'Faible'});
+  // --- Alternaria (chaleur + alternance sec/humide) ---
+  let alv='lo';
+  if(d.t>=20&&d.leafwet>=6){alv=d.t>=26?'hi':'md';}
+  r.push({ic:'🟠',name:'Alternaria',lvl:alv,note:`T° ${d.t}°C · humectation ${d.leafwet}h`,
+    txt:alv==='hi'?'Élevé':alv==='md'?'Modéré':'Faible'});
+  // --- Gel (seuil perso) ---
+  const gel=f0.tmin<0?'hi':f0.tmin<THR.gel?'md':'lo';
+  r.push({ic:'❄️',name:'Gel nocturne',lvl:gel,note:`Min prévu ${f0.tmin}°C · seuil ${THR.gel}°C`,
+    txt:gel==='hi'?'Critique':gel==='md'?'Vigilance':'Aucun'});
+  // --- Stress hydrique (seuil perso + bilan) ---
+  const wb=waterBalance(s,d);
+  const sh=d.soilH<THR.soilDry?'hi':d.soilH<THR.soilDry+15?'md':'lo';
+  r.push({ic:'🔥',name:'Stress hydrique',lvl:sh,note:`Sol ${d.soilH}% · bilan 7j ${wb.bal>0?'+':''}${wb.bal} mm`,
+    txt:sh==='hi'?'Irriguer':sh==='md'?'Surveiller':'OK'});
+  return r;
+}
+// --- Bilan hydrique simplifié : pluie prévue - ETP estimée sur 7j ---
+function waterBalance(s,d){
+  const rain7=(d.fc||[]).reduce((a,f)=>a+(f.pp/100)*8,0); // proxy mm depuis proba
+  const etp7=(d.fc||[]).reduce((a,f)=>a+Math.max(1,(f.tmax-2)*0.32),0); // ETP Hargreaves simplifiée
+  const bal=Math.round(rain7-etp7);
+  return {rain7:Math.round(rain7),etp7:Math.round(etp7),bal,
+    advice:bal<-15?'Déficit marqué — irrigation conseillée':bal<0?'Léger déficit — surveiller':'Bilan positif — pas d\'irrigation'};
+}
+// --- Stade phénologique d'après les degrés-jours cumulés ---
+function cropStage(s,d){
+  const stages=CROP_STAGES[s.crop]||CROP_STAGES['Autre'];
+  const gdd=d.cumDJ||0;
+  let idx=0;for(let i=0;i<stages.length;i++)if(gdd>=stages[i][1])idx=i;
+  const cur=stages[idx], nxt=stages[idx+1];
+  let pct=100, toNext=0, eta='—';
+  if(nxt){const span=nxt[1]-cur[1];pct=Math.min(100,Math.round((gdd-cur[1])/span*100));
+    toNext=nxt[1]-gdd;
+    const dailyGdd=Math.max(1,(d.fc||[]).reduce((a,f)=>a+Math.max(0,((f.tmax+f.tmin)/2)-(CROP_BASE[s.crop]||10)),0)/(d.fc?.length||1));
+    eta=Math.ceil(toNext/dailyGdd)+' j env.';}
+  return {stages,idx,cur:cur[0],next:nxt?nxt[0]:null,pct,gdd,toNext:Math.round(toNext),eta};
+}
+
+/* ===== HISTORIQUE COMPARATIF N vs N-1 ===== */
+let histMetric='t';
+const HDEF={t:['Température','°C',1],r:['Pluie','mm',0],h:['Humidité','%',0],dj:['Degrés-jours','°Cj',0]};
+function renderHist(){
+  const s=cur();if(!s)return;const d=s.data;
+  document.getElementById('histTabs').innerHTML=Object.keys(HDEF).map(k=>
+    `<div class="tab ${k===histMetric?'on':''}" onclick="setHist('${k}')">${HDEF[k][0]}</div>`).join('');
+  const arrN=d.wkN.map(w=>w[histMetric]);
+  const arrN1=d.wkN1.map(w=>w[histMetric]);
+  const labels=d.wkN.map(w=>'S'+w.wk);
+  drawChart(arrN,arrN1,histMetric==='r'||histMetric==='dj');
+
+  // synthèse moyenne/cumul N vs N-1
+  const agg=v=>HDEF[histMetric][2]?(v.reduce((a,b)=>a+b,0)/v.length):v.reduce((a,b)=>a+b,0);
+  const aN=agg(arrN),aN1=agg(arrN1),u=HDEF[histMetric][1];
+  const dlt=delta(aN,aN1);
+  const word=HDEF[histMetric][2]?'moyenne':'cumul';
+  document.getElementById('cmpLine').innerHTML=
+    `${word} N <b>${aN.toFixed(HDEF[histMetric][2]?1:0)}${u}</b> · N-1 <b>${aN1.toFixed(HDEF[histMetric][2]?1:0)}${u}</b> · `+
+    `<span class="${dlt.cls}">${dlt.txt}</span>`;
+
+  // tableau hebdo
+  const t=HDEF[histMetric][2]?1:0;
+  let rows=`<div class="wt-row wt-head"><span>Sem.</span><span>N</span><span>N-1</span><span style="text-align:right">Δ</span></div>`;
+  d.wkN.forEach((w,i)=>{const vN=w[histMetric],vN1=d.wkN1[i][histMetric];const dd=delta(vN,vN1);
+    rows+=`<div class="wt-row"><span class="wn">S${w.wk}</span>`+
+      `<span class="vn" style="color:var(--n)">${vN.toFixed(t)}${u}</span>`+
+      `<span class="vn1">${vN1.toFixed(t)}${u}</span>`+
+      `<span class="dlt ${dd.cls}">${dd.txt}</span></div>`;});
+  document.getElementById('wtable').innerHTML=rows;
+
+  // cumuls campagne N vs N-1
+  cumCmp('cumR',d.cumR,d.cumR1,'mm');
+  cumCmp('cumDJ',d.cumDJ,d.cumDJ1,'°Cj');
+  cumCmp('cumF',d.cumF,d.cumF1,'h');
+  cumCmp('cumETP',d.cumETP,d.cumETP1,'mm');
+}
+function cumCmp(id,vN,vN1,u){
+  document.getElementById(id).innerHTML=vN+'<u>'+u+'</u>';
+  const dd=delta(vN,vN1);
+  document.getElementById(id+'_c').innerHTML=
+    `<span class="n1">N-1 ${vN1}${u}</span><span class="delta ${dd.cls}" style="background:rgba(255,255,255,.06)">${dd.txt}</span>`;
+}
+function delta(n,n1){
+  const diff=n-n1;const pct=n1!==0?(diff/Math.abs(n1)*100):0;
+  if(Math.abs(pct)<0.5)return{cls:'flat',txt:'= stable'};
+  const arrow=diff>0?'▲':'▼';const cls=diff>0?'up':'down';
+  return{cls,txt:`${arrow} ${diff>0?'+':''}${pct.toFixed(0)}%`};
+}
+window.setHist=k=>{histMetric=k;renderHist();};
+
+function drawChart(aN,aN1,bars){
+  const cv=document.getElementById('histChart');const dpr=devicePixelRatio||1;
+  const W=cv.clientWidth,H=210;cv.width=W*dpr;cv.height=H*dpr;
+  const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+  const pad=10,all=aN.concat(aN1);
+  const mn=Math.min(...all,0),mx=Math.max(...all)*1.12||1,rg=mx-mn||1;
+  const n=aN.length;
+  x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad+(H-pad*2)*i/4;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
+  const px=i=>(i/(n-1))*(W-pad)+pad/2;
+  const py=v=>H-pad-((v-mn)/rg)*(H-pad*2);
+  const cN=getCss('--n'),cN1=getCss('--n1');
+
+  if(bars){ // barres groupées N / N-1
+    const slot=W/n, bw=slot*0.32;
+    aN.forEach((v,i)=>{const cx=px(i);
+      const hN=((v-mn)/rg)*(H-pad*2), hN1=((aN1[i]-mn)/rg)*(H-pad*2);
+      x.fillStyle=cN1;x.fillRect(cx-bw-1,H-pad-hN1,bw,hN1);
+      x.fillStyle=cN;x.fillRect(cx+1,H-pad-hN,bw,hN);});
+  } else { // courbes : N pleine, N-1 pointillés
+    // aire N
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cN+'44');g.addColorStop(1,cN+'00');
+    x.beginPath();aN.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+    x.lineTo(px(n-1),H);x.lineTo(px(0),H);x.closePath();x.fillStyle=g;x.fill();
+    // N-1 pointillés
+    x.setLineDash([5,4]);x.beginPath();
+    aN1.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+    x.strokeStyle=cN1;x.lineWidth=2;x.stroke();x.setLineDash([]);
+    // N plein
+    x.beginPath();aN.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+    x.strokeStyle=cN;x.lineWidth=2.4;x.stroke();
+    aN.forEach((v,i)=>{x.beginPath();x.arc(px(i),py(v),2.4,0,7);x.fillStyle=cN;x.fill();});
+  }
+}
+function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+/* ===== STATIONS ===== */
+function renderStations(){
+  const el=document.getElementById('slist');
+  if(!DB.stations.length){el.innerHTML='<div class="empty">Aucune station. Ajoutez votre première parcelle.</div>';return;}
+  el.innerHTML=DB.stations.map(s=>{
+    const bars=[1,2,3,4].map(i=>`<i style="height:${i*4+2}px;opacity:${i<=s.sig?1:.2}"></i>`).join('');
+    const bcol=s.bat>50?'var(--ok)':s.bat>20?'var(--warn)':'var(--alert)';
+    return `<div class="scard" onclick="editStation('${s.id}')">
+      <div class="sigi">${s.data.ic}</div>
+      <div><div class="nm">${s.name}</div><div class="me">${s.crop} · ${s.loc} · ${s.prod}</div></div>
+      <div class="sig"><div class="bars">${bars}</div>
+        <div class="bat" style="color:${bcol}">🔋${s.bat}%</div></div>
+    </div>`;}).join('');
+}
+
+/* ===== NAV ===== */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  document.getElementById('v-'+b.dataset.v).classList.add('show');
+  if(b.dataset.v==='hist')renderHist();
+  if(b.dataset.v==='stations')renderStations();
+  if(b.dataset.v==='grid')renderOverview();
+  if(b.dataset.v==='map')renderMap();
+  if(b.dataset.v==='settings')renderSettings();
+  if(b.dataset.v==='irrig')renderIrrig();
+  if(b.dataset.v==='log')renderLog();
+  scrollTo(0,0);
+});
+
+/* ===== CARTE LEAFLET ===== */
+let MAP=null,MARKERS=[];
+function riskLevel(s){const w=l=>l==='hi'?2:l==='md'?1:0;
+  return computeRisks(s,s.data).reduce((m,r)=>Math.max(m,w(r.lvl)),0);}
+function renderMap(){
+  if(typeof L==='undefined'){document.getElementById('leafmap').innerHTML=
+    '<div class="empty">Carte indisponible hors-ligne (CDN requis).</div>';return;}
+  const pts=DB.stations.filter(s=>s.lat&&s.lon);
+  if(!MAP){
+    MAP=L.map('leafmap',{zoomControl:true,attributionControl:false});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(MAP);
+  }
+  MARKERS.forEach(m=>MAP.removeLayer(m));MARKERS=[];
+  if(!pts.length){MAP.setView([43.7,4.6],8);return;}
+  const cols=['var(--ok)','var(--warn)','var(--alert)'];const hex=['#5FAE3C','#E5A33A','#E8533F'];
+  pts.forEach(s=>{const d=s.data;const lv=riskLevel(s);
+    const icon=L.divIcon({className:'',html:`<div class="mapmk" style="width:34px;height:34px;background:${hex[lv]}">${Math.round(d.t)}°</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+    const m=L.marker([s.lat,s.lon],{icon}).addTo(MAP);
+    m.bindPopup(`<div class="pp-nm">${d.ic} ${s.name}</div><div class="pp-cr">${s.crop} · ${s.loc}</div>`+
+      `<div class="pp-t">${d.t}°C</div><div style="font-size:11px;color:#8FB0BF">💧 ${d.hum}% · 💨 ${d.wind} km/h · 🌧️ ${d.rain24} mm</div>`+
+      `<div class="pp-btn" onclick="goLive('${s.id}')">Ouvrir en Live →</div>`);
+    MARKERS.push(m);});
+  const g=L.featureGroup(MARKERS);MAP.fitBounds(g.getBounds().pad(0.3));
+  setTimeout(()=>MAP.invalidateSize(),200);
+}
+
+/* ===== RÉGLAGES SEUILS ===== */
+function renderSettings(){
+  document.getElementById('thrForm').innerHTML=THR_META.map(([k,lbl,desc])=>
+    `<div class="thr-row"><div class="tl">${lbl}<small>${desc}</small></div>
+     <input type="number" id="thr_${k}" value="${THR[k]}"></div>`).join('');
+}
+document.getElementById('thrSave').onclick=()=>{
+  THR_META.forEach(([k])=>{const v=parseFloat(document.getElementById('thr_'+k).value);if(!isNaN(v))THR[k]=v;});
+  localStorage.setItem(LS+'_thr',JSON.stringify(THR));
+  renderAll();flash('Seuils enregistrés ✓');
+};
+document.getElementById('thrReset').onclick=()=>{THR={...THR_DEFAULT};
+  localStorage.setItem(LS+'_thr',JSON.stringify(THR));renderSettings();renderAll();flash('Seuils réinitialisés');};
+document.getElementById('notifBtn').onclick=async()=>{
+  if(!('Notification'in window)){flash('Notifications non supportées');return;}
+  const p=await Notification.requestPermission();
+  flash(p==='granted'?'Notifications activées 🔔':'Notifications refusées');
+  if(p==='granted')checkAlertsNotify();
+};
+function flash(msg){let f=document.getElementById('flash');
+  if(!f){f=document.createElement('div');f.id='flash';f.style.cssText=
+    'position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;'+
+    'padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:80;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+    document.body.appendChild(f);}
+  f.textContent=msg;f.style.opacity='1';clearTimeout(f._t);
+  f._t=setTimeout(()=>f.style.opacity='0',2200);f.style.transition='opacity .4s';
+}
+let notifiedToday={};
+function checkAlertsNotify(){
+  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  const today=new Date().toDateString();
+  DB.stations.forEach(s=>{const al=alertsFor(s,s.data).filter(a=>a[0]==='danger'||a[0]==='warn');
+    al.forEach(a=>{const key=today+s.id+a[2];if(notifiedToday[key])return;notifiedToday[key]=1;
+      try{new Notification(`${a[1]} ${s.name}`,{body:a[3],tag:key});}catch(e){}});});
+}
+
+/* ===== PILOTAGE IRRIGATION ===== */
+// ETP journalière estimée (Hargreaves simplifiée) puis ETc = ETP × Kc
+function etpDay(f){return Math.max(0.5,((f.tmax+f.tmin)/2)*0.18+ (f.tmax-f.tmin)*0.12);}
+function irrigPlan(s,d){
+  const cfg=irrCfg(s);const fc=d.fc||[];
+  let deficit=Math.max(0,(THR.soilDry+10-(d.soilH||45))*0.6); // déficit initial estimé depuis humidité sol
+  const wk=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];const t0=new Date().getDay();
+  const days=[];let totalWater=0,nbIrrig=0;
+  fc.forEach((f,i)=>{
+    const etc=etpDay(f)*cfg.kc;
+    const rain=(f.pp/100)*8; // pluie efficace estimée
+    deficit+=etc-rain;if(deficit<0)deficit=0;
+    let water=0,act='skip';
+    if(deficit>=cfg.trig){water=cfg.dose;deficit=Math.max(0,deficit-cfg.dose);act='water';totalWater+=water;nbIrrig++;}
+    days.push({dd:i===0?'Auj':wk[(t0+i)%7],etc:+etc.toFixed(1),rain:+rain.toFixed(1),
+      deficit:+deficit.toFixed(0),water,act});
+  });
+  return {cfg,days,totalWater,nbIrrig,deficit0:Math.round(Math.max(0,(THR.soilDry+10-(d.soilH||45))*0.6))};
+}
+function renderIrrig(){
+  const s=cur();if(!s)return;const d=s.data;
+  const p=irrigPlan(s,d);const cfg=p.cfg;
+  document.getElementById('irrigSub').textContent=`${s.name} · ${s.crop} · ${cfg.sys}`;
+  const wb=waterBalance(s,d);
+  const verdict=p.nbIrrig===0?'Aucune irrigation nécessaire sur 7 jours':
+    `${p.nbIrrig} apport${p.nbIrrig>1?'s':''} recommandé${p.nbIrrig>1?'s':''} cette semaine`;
+  document.getElementById('irigHero').innerHTML=
+    `<div class="irig-need">${p.totalWater}<u>mm</u></div>`+
+    `<div class="irig-meta">Besoin total 7j · dose ${cfg.dose} mm · Kc ${cfg.kc}<br>`+
+    `Humidité sol actuelle <b>${d.soilH}%</b> · bilan <b>${wb.bal>0?'+':''}${wb.bal} mm</b>`+
+    `<div class="irig-verdict">${p.nbIrrig?'💧':'✅'} ${verdict}</div></div>`;
+  document.getElementById('irigPlan').innerHTML=p.days.map(day=>{
+    const maxv=Math.max(cfg.dose,day.etc,8);
+    const fill=Math.min(100,day.deficit/(cfg.trig*1.5)*100);
+    return `<div class="ip-day ${day.act}">
+      <div class="ip-dd">${day.dd}</div>
+      <div><div class="ip-bar"><i style="width:${fill}%;background:${day.deficit>=cfg.trig?'var(--rain)':'var(--warn)'}"></i></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">ETc ${day.etc} · pluie ${day.rain} · déficit ${day.deficit} mm</div></div>
+      <div class="ip-val">${day.water?`${day.water} mm<span class="ip-tag w">IRRIG</span>`:`<span class="ip-tag s">—</span>`}</div>
+    </div>`;}).join('');
+  // formulaire réglages parcelle
+  document.getElementById('irigForm').innerHTML=
+    `<div class="thr-row"><div class="tl">Dose d'apport<small>mm par irrigation</small></div><input type="number" id="ir_dose" value="${cfg.dose}"></div>`+
+    `<div class="thr-row"><div class="tl">Seuil de déclenchement<small>déficit mm avant irrigation</small></div><input type="number" id="ir_trig" value="${cfg.trig}"></div>`+
+    `<div class="thr-row"><div class="tl">Coefficient cultural Kc<small>FAO-56</small></div><input type="number" step="0.05" id="ir_kc" value="${cfg.kc}"></div>`+
+    `<button class="save" id="irSave" style="margin-top:4px">Enregistrer pour cette parcelle</button>`+
+    `<button class="ghost" id="irLog">＋ Journaliser une irrigation effectuée</button>`;
+  document.getElementById('irSave').onclick=()=>{
+    s.irr={dose:+ir_dose.value||cfg.dose,trig:+ir_trig.value||cfg.trig,kc:+ir_kc.value||cfg.kc,sys:cfg.sys};
+    save();renderIrrig();flash('Réglages irrigation enregistrés ✓');};
+  document.getElementById('irLog').onclick=()=>{openLog(null,{type:'irrig',sid:s.id,
+    title:'Irrigation '+cfg.sys.toLowerCase(),dose:cfg.dose+' mm'});};
+}
+
+/* ===== CARNET D'INTERVENTION ===== */
+function renderLog(){
+  const counts={};LOG.forEach(l=>counts[l.type]=(counts[l.type]||0)+1);
+  const filters=[['all','Tout',LOG.length]].concat(Object.keys(LOG_TYPES).map(k=>[k,LOG_TYPES[k][1],counts[k]||0]));
+  document.getElementById('logFilter').innerHTML=filters.map(([k,lbl,n])=>
+    `<div class="lf ${logTypeFilter===k?'on':''}" onclick="setLogFilter('${k}')">${lbl} ${n?`· ${n}`:''}</div>`).join('');
+  const items=LOG.filter(l=>logTypeFilter==='all'||l.type===logTypeFilter)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('logSub').textContent=`${LOG.length} interventions · Traçabilité AB`;
+  if(!items.length){document.getElementById('logList').innerHTML='<div class="empty">Aucune intervention. Touchez « Nouvelle intervention ».</div>';return;}
+  document.getElementById('logList').innerHTML=items.map(l=>{
+    const t=LOG_TYPES[l.type]||LOG_TYPES.obs;const st=DB.stations.find(x=>x.id===l.sid);
+    const dnd=l.dnd>0?`<div class="dnd">⏳ DAR/délai avant récolte : ${l.dnd} j (jusqu'au ${addDays(l.date,l.dnd)})</div>`:'';
+    return `<div class="logc ${t[2]}">
+      <div class="lh"><span style="font-size:18px">${t[0]}</span><span class="lt">${l.title}</span>
+        <span class="ld">${frDate(l.date)}</span></div>
+      <div class="lmeta">📍 <b>${st?st.name:'—'}</b>${l.product?` · 🧴 ${l.product}`:''}${l.dose?` · ${l.dose}`:''}<br>
+        👤 ${l.op||'—'} ${l.ab?'· <b style="color:#A6E07F">✓ Conforme AB</b>':''}${l.note?`<br>📝 ${l.note}`:''}</div>
+      ${dnd}
+      <div class="lact"><button onclick="openLog('${l.id}')">✏️ Modifier</button>
+        <button onclick="delLog('${l.id}')">🗑️ Supprimer</button></div>
+    </div>`;}).join('');
+}
+window.setLogFilter=k=>{logTypeFilter=k;renderLog();};
+function frDate(s){const d=new Date(s);return d.toLocaleDateString('fr',{day:'2-digit',month:'short',year:'2-digit'});}
+function addDays(s,n){const d=new Date(s);d.setDate(d.getDate()+n);return d.toLocaleDateString('fr',{day:'2-digit',month:'short'});}
+window.delLog=id=>{LOG=LOG.filter(l=>l.id!==id);saveLog();renderLog();flash('Intervention supprimée');};
+document.getElementById('logAdd').onclick=()=>openLog(null);
+document.getElementById('logExport').onclick=()=>{
+  let csv='Date;Parcelle;Type;Intitulé;Produit;Dose;Opérateur;DAR(j);Conforme_AB;Note\n';
+  LOG.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(l=>{
+    const st=DB.stations.find(x=>x.id===l.sid);
+    csv+=[l.date,st?st.name:'',LOG_TYPES[l.type]?.[1]||l.type,l.title,l.product||'',l.dose||'',l.op||'',l.dnd||0,l.ab?'Oui':'Non',(l.note||'').replace(/[;\n]/g,' ')].join(';')+'\n';});
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='carnet_intervention_univert.csv';a.click();flash('Carnet exporté ✓');
+};
+let editLogId=null;
+window.openLog=(id,preset)=>{
+  editLogId=id;const m=document.getElementById('logModal');
+  document.getElementById('lgTitle').textContent=id?'Modifier l\'intervention':'Nouvelle intervention';
+  // remplir liste parcelles
+  document.getElementById('lgSid').innerHTML=DB.stations.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+  const l=id?LOG.find(x=>x.id===id):null;
+  const def=l||preset||{};
+  lgType.value=def.type||'trait';
+  lgSid.value=def.sid||active||DB.stations[0]?.id;
+  lgTitleI.value=def.title||'';
+  lgDate.value=def.date||new Date().toISOString().slice(0,10);
+  lgProd.value=def.product||'';lgDose.value=def.dose||'';
+  lgOp.value=def.op||'Nordine ARFAOUI';lgDnd.value=def.dnd||0;
+  lgAb.checked=def.ab!==false;lgNote.value=def.note||'';
+  m.classList.remove('hidden');
+};
+document.getElementById('lgCancel').onclick=()=>logModal.classList.add('hidden');
+document.getElementById('lgSave').onclick=()=>{
+  if(!lgTitleI.value.trim()){lgTitleI.focus();return;}
+  const obj={type:lgType.value,sid:lgSid.value,title:lgTitleI.value.trim(),date:lgDate.value,
+    product:lgProd.value.trim(),dose:lgDose.value.trim(),op:lgOp.value.trim(),
+    dnd:parseInt(lgDnd.value)||0,ab:lgAb.checked,note:lgNote.value.trim()};
+  if(editLogId){const l=LOG.find(x=>x.id===editLogId);Object.assign(l,obj);}
+  else{obj.id='l'+Date.now();LOG.unshift(obj);}
+  saveLog();logModal.classList.add('hidden');
+  const v=document.querySelector('nav button.on')?.dataset.v;
+  if(v==='log')renderLog();flash('Intervention enregistrée ✓');
+};
+
+/* ===== VUE D'ENSEMBLE ===== */
+function renderOverview(){
+  const worst=l=>l==='hi'?2:l==='md'?1:0;
+  const nbAlert=DB.stations.filter(s=>computeRisks(s,s.data).some(r=>r.lvl==='hi')).length;
+  document.getElementById('ovSub').textContent=
+    `${DB.stations.length} stations · ${nbAlert} en alerte · ${new Date().toLocaleDateString('fr',{weekday:'long',day:'numeric',month:'long'})}`;
+  document.getElementById('ovlist').innerHTML=DB.stations.map(s=>{
+    const d=s.data;const risks=computeRisks(s,d);
+    const lvl=risks.reduce((m,r)=>Math.max(m,worst(r.lvl)),0);
+    const cls=lvl===2?'r-hi':lvl===1?'r-md':'';
+    const pills=risks.filter(r=>r.lvl!=='lo').map(r=>
+      `<span class="rkpill pill ${r.lvl}">${r.ic} ${r.name}</span>`).join('')||
+      '<span class="rkpill pill lo">✅ Rien à signaler</span>';
+    return `<div class="ovc ${cls}" onclick="goLive('${s.id}')">
+      <div class="top"><div><div class="nm">${d.ic} ${s.name}</div><div class="lo">${s.crop} · ${s.loc}</div></div>
+        <div class="tp">${d.t}<u>°C</u></div></div>
+      <div class="mm"><span>💧 <b>${d.hum}%</b></span><span>💨 <b>${d.wind}</b> km/h</span>
+        <span>🌧️ <b>${d.rain24}</b> mm</span><span>🌱 <b>${d.soilT}°C</b></span></div>
+      <div class="rk">${pills}</div></div>`;}).join('');
+}
+window.goLive=id=>{active=id;renderAll();
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v==='live'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  document.getElementById('v-live').classList.add('show');scrollTo(0,0);};
+
+/* ===== EXPORT CSV ===== */
+document.getElementById('csvBtn').onclick=()=>{
+  const s=cur();if(!s)return;const d=s.data;
+  let csv='Station;'+s.name+'\nCulture;'+s.crop+'\nLocalite;'+s.loc+'\n\n';
+  csv+='Semaine;T_N(°C);T_N-1(°C);Pluie_N(mm);Pluie_N-1(mm);DJ_N;DJ_N-1;Hum_N(%);Hum_N-1(%)\n';
+  d.wkN.forEach((w,i)=>{const a=d.wkN1[i];
+    csv+=`S${w.wk};${w.t};${a.t};${w.r};${a.r};${w.dj};${a.dj};${w.h};${a.h}\n`;});
+  csv+=`\nCumuls;N;N-1\nPluie(mm);${d.cumR};${d.cumR1}\nDegres-jours;${d.cumDJ};${d.cumDJ1}\n`;
+  csv+=`Heures froid;${d.cumF};${d.cumF1}\nETP(mm);${d.cumETP};${d.cumETP1}\n`;
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`historique_${s.name.replace(/[^a-z0-9]/gi,'_')}.csv`;a.click();
+};
+
+/* ===== MODAL ===== */
+let editId=null;
+document.getElementById('addStation').onclick=()=>openModal(null);
+document.getElementById('geoBtn').onclick=()=>{
+  const btn=document.getElementById('geoBtn');
+  if(!navigator.geolocation){flash('Géolocalisation non disponible');return;}
+  btn.textContent='📍 Localisation en cours…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=+pos.coords.latitude.toFixed(4),lon=+pos.coords.longitude.toFixed(4);
+    // éviter les doublons : maj si une station "Ma parcelle" existe déjà
+    let s=DB.stations.find(x=>x.id==='geo');
+    if(s){s.lat=lat;s.lon=lon;}
+    else{s={id:'geo',name:'📍 Ma parcelle',crop:'Salade Camargue',loc:`${lat}, ${lon}`,
+      prod:'Ma position',lat,lon,bat:100,sig:4};s.data=gen(s);DB.stations.unshift(s);}
+    active='geo';save();renderAll();renderStations();
+    btn.textContent='📍 Ma position — météo de ma parcelle';
+    flash('Parcelle localisée ✓');
+    fetchStation(s).then(ok=>{if(ok){save();renderAll();}});
+    // proposer de choisir la culture
+    setTimeout(()=>openModal('geo'),400);
+  },err=>{
+    btn.textContent='📍 Ma position — météo de ma parcelle';
+    flash(err.code===1?'Autorise la localisation dans ton navigateur':'Position introuvable');
+  },{enableHighAccuracy:true,timeout:10000});
+};
+window.editStation=id=>openModal(id);
+function openModal(id){
+  editId=id;const m=document.getElementById('modal');
+  document.getElementById('mTitle').textContent=id?'Modifier la station':'Nouvelle station';
+  document.getElementById('mDelete').classList.toggle('hidden',!id);
+  if(id){const s=DB.stations.find(x=>x.id===id);
+    fName.value=s.name;fCrop.value=s.crop;fLoc.value=s.loc;fProd.value=s.prod;
+    fLat.value=s.lat??'';fLon.value=s.lon??'';}
+  else{fName.value='';fCrop.value='Salade Camargue';fLoc.value='';fProd.value='';fLat.value='';fLon.value='';}
+  m.classList.remove('hidden');
+}
+document.getElementById('mCancel').onclick=()=>modal.classList.add('hidden');
+document.getElementById('mSave').onclick=()=>{
+  if(!fName.value.trim()){fName.focus();return;}
+  const lat=parseFloat(fLat.value)||null, lon=parseFloat(fLon.value)||null;
+  let target;
+  if(editId){const s=DB.stations.find(x=>x.id===editId);
+    Object.assign(s,{name:fName.value,crop:fCrop.value,loc:fLoc.value,prod:fProd.value,lat,lon});
+    if(!s.data)s.data=gen(s);target=s;}
+  else{const s={id:'s'+Date.now(),name:fName.value,crop:fCrop.value,loc:fLoc.value,prod:fProd.value,lat,lon,
+    bat:Math.round(70+Math.random()*30),sig:3+Math.round(Math.random())};s.data=gen(s);
+    DB.stations.push(s);active=s.id;target=s;}
+  save();modal.classList.add('hidden');renderAll();renderStations();
+  if(target.lat&&target.lon)fetchStation(target).then(ok=>{if(ok){save();renderAll();renderStations();}});
+};
+document.getElementById('mDelete').onclick=()=>{
+  DB.stations=DB.stations.filter(x=>x.id!==editId);
+  if(active===editId)active=DB.stations[0]?.id;
+  save();modal.classList.add('hidden');renderAll();renderStations();
+};
+
+/* ===== SYNC ===== */
+function updateSync(){
+  setSyncState(navigator.onLine?(LIVE_MODE?'temps réel · '+new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'}):'connexion…'):'hors-ligne');
+}
+addEventListener('online',()=>{updateSync();refreshLive();});
+addEventListener('offline',updateSync);
+
+function renderAll(){renderChips();renderLive();save();showWelcome();}
+function showWelcome(){
+  const el=document.getElementById('welcomeHint');if(!el)return;
+  if(localStorage.getItem(LS+'_seen')||active==='geo'){el.innerHTML='';return;}
+  el.innerHTML=`<div style="margin:8px 18px 0;background:rgba(46,155,214,.12);border:1px solid rgba(46,155,214,.3);
+    border-radius:14px;padding:13px 15px;font-size:13px;display:flex;gap:11px;align-items:flex-start">
+    <span style="font-size:20px">👋</span><div>Bienvenue ! Tu vois les parcelles de la coopérative.
+    Pour <b>la météo de ta parcelle</b>, va dans <b>📍 Stations</b> → <b>Ma position</b>.
+    <div style="margin-top:8px"><span class="ip-tag w" style="cursor:pointer;padding:5px 11px;font-size:11px"
+      onclick="localStorage.setItem('${LS}_seen','1');document.getElementById('welcomeHint').innerHTML=''">J'ai compris</span></div></div></div>`;
+}
+renderAll();updateSync();
+
+// 1er chargement des données réelles + rafraîchissement toutes les 10 min
+refreshLive();
+setInterval(refreshLive,600000);
+// re-fetch si l'app revient au premier plan après >5 min
+let lastFetch=Date.now();
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && Date.now()-lastFetch>300000){lastFetch=Date.now();refreshLive();}
+});
+</script>
+</body>
+</html>
